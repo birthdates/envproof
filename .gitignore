@@ -1,0 +1,33 @@
+# Haskell build artifacts
+dist-newstyle/
+dist/
+.stack-work/
+cabal.project.local
+cabal.project.local~
+.ghc.environment.*
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.chi
+*.chs.h
+*.hpc
+*.tix
+
+# Generated reports and caches
+web/report-data.json
+web/report-data.js
+.envproof-cache/
+
+# Node / Python / OS
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Compiled binaries
+/envproof

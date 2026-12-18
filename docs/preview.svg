@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111b2e"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <!-- Header -->
+  <rect x="0" y="0" width="1200" height="68" fill="#0d1320" stroke="#243047" stroke-width="1"/>
+  <rect x="32" y="17" width="34" height="34" rx="9" fill="url(#logoGrad)"/>
+  <text x="49" y="40" text-anchor="middle" fill="#fff" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="800">ep</text>
+  <text x="80" y="34" fill="#f8fafc" font-size="18" font-weight="700">envproof</text>
+  <text x="80" y="51" fill="#94a3b8" font-size="12">Haskell .env Contract Validator, Drift Detector &amp; Secret Scanner</text>
+  <rect x="1015" y="21" width="153" height="26" rx="13" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)"/>
+  <text x="1091" y="38" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, Menlo, monospace" font-size="11">GPL-3.0 • GHC2021</text>
+
+  <!-- Summary Cards -->
+  <g transform="translate(32, 92)">
+    <rect x="0" y="0" width="270" height="92" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="20" y="30" fill="#94a3b8" font-size="11" font-weight="600">ERRORS</text>
+    <text x="20" y="70" fill="#f87171" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700">2</text>
+
+    <rect x="288" y="0" width="270" height="92" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="308" y="30" fill="#94a3b8" font-size="11" font-weight="600">WARNINGS</text>
+    <text x="308" y="70" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700">4</text>
+
+    <rect x="576" y="0" width="270" height="92" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="596" y="30" fill="#94a3b8" font-size="11" font-weight="600">DRIFT ITEMS</text>
+    <text x="596" y="70" fill="#60a5fa" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700">11</text>
+
+    <rect x="864" y="0" width="272" height="92" rx="12" fill="#111827" stroke="#243047"/>
+    <text x="884" y="30" fill="#94a3b8" font-size="11" font-weight="600">GRAPH EDGES</text>
+    <text x="884" y="70" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700">2</text>
+  </g>
+
+  <!-- Tabs -->
+  <g transform="translate(32, 206)">
+    <rect x="0" y="0" width="440" height="38" rx="10" fill="#111827" stroke="#243047"/>
+    <rect x="4" y="4" width="110" height="30" rx="7" fill="#161f32" stroke="#243047"/>
+    <text x="59" y="24" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Diagnostics</text>
+    <text x="168" y="24" text-anchor="middle" fill="#94a3b8" font-size="13">Drift Matrix</text>
+    <text x="290" y="24" text-anchor="middle" fill="#94a3b8" font-size="13">Interpolation Graph</text>
+    <text x="398" y="24" text-anchor="middle" fill="#94a3b8" font-size="13">JSON</text>
+  </g>
+
+  <!-- Diagnostics Panel -->
+  <g transform="translate(32, 260)">
+    <rect x="0" y="0" width="1136" height="388" rx="12" fill="#111827" stroke="#243047"/>
+    <rect x="0" y="0" width="1136" height="40" rx="12" fill="#161f32"/>
+    <text x="20" y="25" fill="#94a3b8" font-size="11" font-weight="600">SEVERITY</text>
+    <text x="125" y="25" fill="#94a3b8" font-size="11" font-weight="600">CODE</text>
+    <text x="220" y="25" fill="#94a3b8" font-size="11" font-weight="600">LOCATION</text>
+    <text x="455" y="25" fill="#94a3b8" font-size="11" font-weight="600">KEY</text>
+    <text x="640" y="25" fill="#94a3b8" font-size="11" font-weight="600">MESSAGE &amp; HINT</text>
+
+    <!-- Row 1 -->
+    <line x1="0" y1="108" x2="1136" y2="108" stroke="#1e293b"/>
+    <rect x="20" y="60" width="66" height="22" rx="11" fill="rgba(248,113,113,0.14)" stroke="rgba(248,113,113,0.35)"/>
+    <text x="53" y="75" text-anchor="middle" fill="#f87171" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">error</text>
+    <text x="125" y="75" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">V001</text>
+    <text x="220" y="75" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">demo/.env.production</text>
+    <text x="455" y="75" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">SUPPORT_EMAIL</text>
+    <text x="640" y="72" fill="#e2e8f0" font-size="13">Missing required variable 'SUPPORT_EMAIL' (email)</text>
+    <text x="640" y="92" fill="#94a3b8" font-size="11">hint: Add SUPPORT_EMAIL to .env.production.</text>
+
+    <!-- Row 2 -->
+    <line x1="0" y1="176" x2="1136" y2="176" stroke="#1e293b"/>
+    <rect x="20" y="128" width="66" height="22" rx="11" fill="rgba(248,113,113,0.14)" stroke="rgba(248,113,113,0.35)"/>
+    <text x="53" y="143" text-anchor="middle" fill="#f87171" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">error</text>
+    <text x="125" y="143" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">SEC001</text>
+    <text x="220" y="143" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">demo/.env.production:12</text>
+    <text x="455" y="143" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">AWS_ACCESS_KEY_ID</text>
+    <text x="640" y="140" fill="#e2e8f0" font-size="13">Possible AWS Access Key ID detected</text>
+    <text x="640" y="160" fill="#94a3b8" font-size="11">hint: Rotate this key immediately and load it from a secrets manager.</text>
+
+    <!-- Row 3 -->
+    <line x1="0" y1="244" x2="1136" y2="244" stroke="#1e293b"/>
+    <rect x="20" y="196" width="76" height="22" rx="11" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.35)"/>
+    <text x="58" y="211" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">warning</text>
+    <text x="125" y="211" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">SEC006</text>
+    <text x="220" y="211" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">demo/.env.production:8</text>
+    <text x="455" y="211" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">JWT_SECRET</text>
+    <text x="640" y="208" fill="#e2e8f0" font-size="13">Weak or placeholder secret detected for 'JWT_SECRET'</text>
+    <text x="640" y="228" fill="#94a3b8" font-size="11">hint: Replace placeholder credentials with a cryptographically random value.</text>
+
+    <!-- Row 4 -->
+    <line x1="0" y1="312" x2="1136" y2="312" stroke="#1e293b"/>
+    <rect x="20" y="264" width="76" height="22" rx="11" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.35)"/>
+    <text x="58" y="279" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">warning</text>
+    <text x="125" y="279" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">SEC007</text>
+    <text x="220" y="279" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">demo/.env.production:7</text>
+    <text x="455" y="279" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">API_BASE_URL</text>
+    <text x="640" y="276" fill="#e2e8f0" font-size="13">Production environment references localhost in 'API_BASE_URL'</text>
+    <text x="640" y="296" fill="#94a3b8" font-size="11">hint: Point production configuration to the managed service hostname.</text>
+
+    <!-- Row 5 -->
+    <rect x="20" y="332" width="76" height="22" rx="11" fill="rgba(251,191,36,0.14)" stroke="rgba(251,191,36,0.35)"/>
+    <text x="58" y="347" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">warning</text>
+    <text x="125" y="347" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="12">SEC008</text>
+    <text x="220" y="347" fill="#cbd5e1" font-family="ui-monospace, Menlo, monospace" font-size="12">demo/.env.production:10</text>
+    <text x="455" y="347" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12">DEBUG</text>
+    <text x="640" y="344" fill="#e2e8f0" font-size="13">Debug mode appears enabled in production ('DEBUG=true')</text>
+    <text x="640" y="364" fill="#94a3b8" font-size="11">hint: Set DEBUG=false in production environments to avoid leaking stack traces.</text>
+  </g>
+</svg>

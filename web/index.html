@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>envproof — Environment Contract Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-2: #161f32;
+      --border: #243047;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --error: #f87171;
+      --warn: #fbbf24;
+      --info: #60a5fa;
+      --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #111b2e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: grid; place-items: center;
+      font-family: var(--mono); font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+    }
+    h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 12px; color: var(--muted); }
+    .badge {
+      font-family: var(--mono); font-size: 11px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    main { max-width: 1160px; margin: 0 auto; padding: 24px 28px 60px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .val { font-size: 28px; font-weight: 700; margin-top: 6px; font-family: var(--mono); }
+    .val.err { color: var(--error); }
+    .val.warn { color: var(--warn); }
+    .val.info { color: var(--info); }
+    .val.ok { color: var(--ok); }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .tab {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 7px; cursor: pointer;
+      font-size: 13px; font-weight: 500;
+    }
+    .tab.active { background: var(--panel-2); color: #fff; box-shadow: inset 0 0 0 1px var(--border); }
+    .search {
+      background: var(--panel); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 8px 12px;
+      font-size: 13px; width: 260px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(36, 48, 71, 0.7); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--panel-2); }
+    tr:last-child td { border-bottom: 0; }
+    .pill {
+      display: inline-block; font-family: var(--mono); font-size: 11px;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .pill.error { background: rgba(248, 113, 113, 0.14); color: var(--error); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .pill.warning { background: rgba(251, 191, 36, 0.14); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .pill.info { background: rgba(96, 165, 250, 0.14); color: var(--info); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .pill.missing { background: rgba(248, 113, 113, 0.14); color: var(--error); }
+    .pill.extra { background: rgba(167, 139, 250, 0.14); color: #c4b5fd; }
+    .pill.changed { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .hint { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .graph-box { padding: 24px; }
+    .empty { padding: 36px; text-align: center; color: var(--muted); }
+    pre {
+      margin: 0; padding: 18px; font-family: var(--mono); font-size: 12px;
+      overflow: auto; max-height: 460px; color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ep</div>
+      <div>
+        <h1>envproof</h1>
+        <div class="subtitle">Haskell .env Contract Validator, Drift Detector &amp; Secret Scanner</div>
+      </div>
+    </div>
+    <span class="badge">GPL-3.0 &bull; GHC2021</span>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><div class="label">Errors</div><div class="val err" id="stat-errors">0</div></div>
+      <div class="stat"><div class="label">Warnings</div><div class="val warn" id="stat-warnings">0</div></div>
+      <div class="stat"><div class="label">Drift Items</div><div class="val info" id="stat-drift">0</div></div>
+      <div class="stat"><div class="label">Graph Edges</div><div class="val ok" id="stat-edges">0</div></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" data-tab="diagnostics">Diagnostics</button>
+        <button class="tab" data-tab="drift">Drift Matrix</button>
+        <button class="tab" data-tab="graph">Interpolation Graph</button>
+        <button class="tab" data-tab="json">Raw JSON</button>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Filter by key, code, or message..." />
+    </div>
+
+    <section class="panel" id="view"></section>
+  </main>
+
+  <script src="report-data.js"></script>
+  <script>
+    const report = window.ENVPROOF_REPORT || {
+      summary: { errors: 0, warnings: 0, info: 0, driftCount: 0, edgeCount: 0, cycleCount: 0 },
+      environments: [], diagnostics: [], drift: [], graph: { edges: [], cycles: [], unresolved: [] }
+    };
+
+    document.getElementById('stat-errors').textContent = report.summary.errors;
+    document.getElementById('stat-warnings').textContent = report.summary.warnings;
+    document.getElementById('stat-drift').textContent = report.summary.driftCount;
+    document.getElementById('stat-edges').textContent = report.summary.edgeCount;
+
+    let currentTab = 'diagnostics';
+    let query = '';
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function render() {
+      const view = document.getElementById('view');
+      const q = query.trim().toLowerCase();
+
+      if (currentTab === 'diagnostics') {
+        const rows = report.diagnostics.filter(d =>
+          !q || [d.code, d.key, d.message, d.file, d.severity].join(' ').toLowerCase().includes(q)
+        );
+        if (!rows.length) { view.innerHTML = '<div class="empty">No matching diagnostics.</div>'; return; }
+        view.innerHTML = `<table>
+          <thead><tr><th>Severity</th><th>Code</th><th>Location</th><th>Key</th><th>Message &amp; Hint</th></tr></thead>
+          <tbody>${rows.map(d => `
+            <tr>
+              <td><span class="pill ${esc(d.severity)}">${esc(d.severity)}</span></td>
+              <td class="mono">${esc(d.code)}</td>
+              <td class="mono">${esc(d.file)}${d.line > 0 ? ':' + d.line : ''}</td>
+              <td class="mono">${esc(d.key)}</td>
+              <td><div>${esc(d.message)}</div><div class="hint">${esc(d.hint)}</div></td>
+            </tr>`).join('')}
+          </tbody></table>`;
+      } else if (currentTab === 'drift') {
+        const rows = report.drift.filter(i =>
+          !q || [i.key, i.kind, i.baseEnv, i.targetEnv].join(' ').toLowerCase().includes(q)
+        );
+        if (!rows.length) { view.innerHTML = '<div class="empty">No drift detected.</div>'; return; }
+        view.innerHTML = `<table>
+          <thead><tr><th>Kind</th><th>Key</th><th>Baseline</th><th>Target</th><th>Delta</th></tr></thead>
+          <tbody>${rows.map(i => `
+            <tr>
+              <td><span class="pill ${esc(i.kind)}">${esc(i.kind)}</span></td>
+              <td class="mono">${esc(i.key)}</td>
+              <td class="mono">${esc(i.baseEnv)}</td>
+              <td class="mono">${esc(i.targetEnv)}</td>
+              <td class="mono">${esc(i.baseVal ?? '—')} &rarr; ${esc(i.targetVal ?? '—')}</td>
+            </tr>`).join('')}
+          </tbody></table>`;
+      } else if (currentTab === 'graph') {
+        const edges = report.graph.edges || [];
+        if (!edges.length) { view.innerHTML = '<div class="empty">No interpolation edges found.</div>'; return; }
+        view.innerHTML = `<div class="graph-box">
+          <div style="margin-bottom:12px;font-weight:600;">Variable Interpolation Dependencies</div>
+          <table><thead><tr><th>Variable</th><th>Depends On</th></tr></thead>
+          <tbody>${edges.map(e => `<tr><td class="mono">${esc(e.from)}</td><td class="mono">&rarr; ${esc(e.to)}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>`;
+      } else {
+        view.innerHTML = `<pre>${esc(JSON.stringify(report, null, 2))}</pre>`;
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        render();
+      });
+    });
+    document.getElementById('search').addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

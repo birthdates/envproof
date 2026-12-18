@@ -1,0 +1,51 @@
+cabal-version:      3.0
+name:               envproof
+version:            0.1.0.0
+synopsis:           Zero-dependency .env contract validator, drift detector, and secret scanner
+description:
+    envproof is a static analyzer for .env files and environment configuration
+    contracts. It validates types and constraints against .env.schema files,
+    detects cross-environment drift, resolves variable interpolation DAGs with
+    cycle detection, scans for leaked secrets and unsafe production defaults,
+    and exports ANSI, JSON, SARIF, and Markdown reports alongside an interactive
+    web studio.
+license:            GPL-3.0-only
+license-file:       LICENSE
+author:             Liam
+maintainer:         birthdates@users.noreply.github.com
+category:           Development
+build-type:         Simple
+
+common warnings
+    ghc-options: -Wall -Wextra -Wcompat -O2
+
+library
+    import:           warnings
+    exposed-modules:  EnvProof.Types
+                      EnvProof.Lexer
+                      EnvProof.Schema
+                      EnvProof.Interpolate
+                      EnvProof.Security
+                      EnvProof.Drift
+                      EnvProof.Report
+                      EnvProof.Cli
+    build-depends:    base >= 4.16 && < 5
+    hs-source-dirs:   src
+    default-language: GHC2021
+
+executable envproof
+    import:           warnings
+    main-is:          Main.hs
+    build-depends:    base >= 4.16 && < 5
+                    , envproof
+    hs-source-dirs:   app
+    default-language: GHC2021
+
+test-suite envproof-test
+    import:           warnings
+    default-language: GHC2021
+    type:             exitcode-stdio-1.0
+    hs-source-dirs:   test
+    main-is:          Main.hs
+    build-depends:    base >= 4.16 && < 5
+                    , envproof

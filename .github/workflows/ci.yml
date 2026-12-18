@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup GHC and Cabal
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.8'
+          cabal-version: '3.10'
+
+      - name: Build project
+        run: cabal build all
+
+      - name: Run test suite
+        run: cabal test --test-show-details=direct
+
+      - name: Run demo analysis (JSON)
+        run: |
+          cabal run envproof -- check \
+            --schema demo/.env.schema \
+            --format json \
+            demo/.env.development \
+            demo/.env.production > /tmp/envproof-report.json
+          test -s /tmp/envproof-report.json
